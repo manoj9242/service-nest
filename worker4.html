@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pooja Iyer - Housekeeper Profile</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 350px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ff7eb3;
+            object-fit: cover;
+        }
+        .profile-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #333;
+        }
+        .profile-info {
+            color: #555;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+        .projects {
+            margin-top: 15px;
+        }
+        .project-img {
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        .project-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #333;
+        }
+        .contact-info {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+            text-align: left;
+        }
+        .contact-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .contact-info a {
+            color: blue;
+            text-decoration: none;
+        }
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+.note {
+    background: #fff3cd;
+    color: #8a6d3b;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+    max-width: 600px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border-left: 6px solid #ffae42;
+}
+
+    </style>
+</head>
+<body>
+
+<p class="note">⚡ <strong>For urgent assistance:</strong> Please contact me directly. <br>
+For non-emergency requests, kindly email me with the required <strong>date, time, and location</strong> details.</p>
+    <div class="profile-card">
+        <img src="" alt="Pooja Iyer" class="profile-img">
+        <h2 class="profile-name">Pooja Iyer</h2>
+        <p class="profile-info">Housekeeper - 6 Years Experience</p>
+        <p class="profile-info">Expert in Home Cleaning & Maintenance</p>
+        <h3>Recent Projects</h3>
+        <img src="work.jpg" alt="Project 1" class="project-img">
+        <img src="work1.jpg" alt="Project 2" class="project-img">
+        <button class="btn" onclick="toggleContact()">Contact Pooja</button>
+        <div class="contact-info" id="contact-info">
+            <p><strong>Phone:</strong> +91 9876543111</p>
+            <p><strong>Email:</strong> <a href="mailto:pooja.iyer@email.com">pooja.iyer@email.com</a></p>
+        </div>
+    </div>
+
+    <script>
+        function toggleContact() {
+            var contactInfo = document.getElementById("contact-info");
+            if (contactInfo.style.display === "none" || contactInfo.style.display === "") {
+                contactInfo.style.display = "block";
+            } else {
+                contactInfo.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

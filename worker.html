@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Dashboard</title>
+    <style>
+      /* General Page Styling */
+      body {
+          font-family: PT Serif;
+          background-color: white;
+          color: #ffffff;
+          margin: 0;
+          padding: 0;
+          display: flex;
+      }
+
+      .navbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background-color: #1e1e1e;
+          color: white;
+          padding: 1px 50px;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 97%;
+          z-index: 1000;
+      }
+
+      .navbar-brand {
+          display: flex;
+          align-items: center;
+      }
+
+      .navbar-logo {
+          height: 50px;
+          margin-right: 10px;
+      }
+
+      .navbar-brand h1 {
+          font-size: 30px;
+          color: #f29d8e;
+      }
+
+      .navbar-links {
+          list-style: none;
+          display: flex;
+          color: #f29d8e;
+      }
+
+      .navbar-links li {
+          margin: 2px 30px; /* Vertical and right margin */
+          margin-left: 10px; /* Add left margin for spacing */
+      }
+
+      .navbar-links a {
+          text-decoration: none;
+          color: #f29d8e;
+          font-size: 18px;
+      }
+
+      .navbar-links a:hover {
+          text-decoration: underline;
+      }
+
+      .navbar .search-input {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 30%;
+      }
+
+      .navbar .search-input input {
+          padding: 10px;
+          width: 50%;
+          border: 1px solid #ccc;
+          border-radius: 5px 0 0 5px;
+      }
+
+      .navbar .search-input button {
+          padding: 9px 15px;
+          background-color: black;
+          border: none;
+          color: #f29d8e;
+          border-radius: 0 5px 5px 0;
+          cursor: pointer;
+          font-size: 16px;
+      }
+
+      /* Main Content */
+      .main-content {
+          margin-left: 200px;
+          padding: 30px;
+          width: calc(100% - 280px);
+          transition: margin-left 0.3s;
+      }
+
+      header {
+          margin-top: 80px;
+          display: flex;
+          margin-left: 480px;
+          justify-content: space-between;
+          align-items: center;
+          color: black;
+      }
+
+      /* Worker Grid */
+      .worker-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 40px;
+          margin-top: 20px;
+      }
+
+      /* Worker Card */
+      .worker-card {
+          background: #242424;
+          width: 400px;
+          padding: 20px;
+          border-radius: 12px;
+          text-align: center;
+          box-shadow: 0 6px 12px rgba(255, 255, 255, 0.1);
+          transition: transform 0.3s ease-in-out;
+      }
+
+      .worker-card:hover {
+          transform: translateY(-8px);
+      }
+
+      .worker-card img {
+          width: 110px;
+          height: 110px;
+          border-radius: 50%;
+          object-fit: cover;
+          margin-bottom: 15px;
+      }
+
+      .worker-card h3 {
+          margin: 10px 0;
+          font-size: 20px;
+          color: #ffcc00;
+      }
+
+      .worker-card p {
+          font-size: 14px;
+          opacity: 0.9;
+          margin-bottom: 12px;
+      }
+
+      .worker-card button {
+          background: #ffcc00;
+          color: #121212;
+          border: none;
+          padding: 10px 15px;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: background 0.3s ease;
+      }
+
+      .worker-card button:hover {
+          background: #e6b800;
+      }
+
+      /* Rating Stars */
+      .rating {
+          display: flex;
+          justify-content: center;
+          margin: 10px 0;
+      }
+
+      .star {
+          font-size: 20px;
+          color: #ffcc00;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+          .sidebar {
+              margin-top: 200px;
+              width: 100%;
+              height: auto;
+              position: relative;
+          }
+
+          .main-content {
+              margin-left: 0;
+              width: 100%;
+          }
+
+          .worker-grid {
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          }
+      }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <img
+          src="index1.jpg"
+          alt="Logo"
+          style="height: 50px; margin-right: 10px"
+        />
+        <h1>Worker's Hub</h1>
+      </div>
+      <div class="search-input">
+          <input type="text" id="search-query" placeholder="Search..." oninput="showSuggestions()">
+          <button onclick="performSearch()">Search</button>
+          <div id="suggestions" class="suggestions-list"></div>
+      </div>
+      <ul class="navbar-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="home.html">About</a></li>
+        <li><a href="worker.html">Worker</a></li>
+        <li><a href="home.html">Services</a></li>
+        <li><a href="loginsignup.html">Login</a></li>
+      </ul>
+    </nav>
+        
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <h1>Workers</h1>
+        </header>
+        
+        <!-- Worker Grid -->
+        <section class="worker-grid">
+            <div class="worker-card">
+                <img src="worker1.jpeg" alt="Worker Image">
+                <h3>Rajesh Sharma</h3>
+                <p>Plumber - 5 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span>
+                </div>
+                <a href="worker1.html"><button>View Profile</button></a>
+            </div>
+
+            <div class="worker-card">
+                <img src="worker2.webp" alt="Worker Image">
+                <h3>Anjali Verma</h3>
+                <p>Electrician - 8 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <a href="worker2.html"><button>View Profile</button></a>
+            </div>
+
+            <div class="worker-card">
+                <img src="worker3.webp" alt="Worker Image">
+                <h3>Vikram Singh</h3>
+                <p>Carpenter - 10 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span>
+                </div>
+                <a href="worker3.html"><button>View Profile</button></a>
+            </div>
+
+            <div class="worker-card">
+                <img src="worker4.jpg" alt="Worker Image">
+                <h3>Pooja Iyer</h3>
+                <p>Housekeeper - 6 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <a href="worker4.html"><button>View Profile</button></a>
+            </div>
+
+            <div class="worker-card">
+                <img src="worker5.jpg" alt="Worker Image">
+                <h3>Arun Kumar</h3>
+                <p>Painter - 9 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                </div>
+                <a href="worker5.html"><button>View Profile</button></a>
+            </div>
+
+            <div class="worker-card">
+                <img src="worker6.jpg" alt="Worker Image">
+                <h3>Meera Desai</h3>
+                <p>Pedicure - 7 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span>
+                </div>
+                <a href="worker6.html"><button>View Profile</button></a>
+            </div>
+
+            <div class="worker-card">
+                <img src="worker7.jpg" alt="Worker Image">
+                <h3>Suraj Patil</h3>
+                <p>Waxing - 12 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <a href="worker7.html"><button>View Profile</button></a>
+            </div>
+
+            <div class="worker-card">
+                <img src="worker8.jpg" alt="Worker Image">
+                <h3>Deepika Nair</h3>
+                <p>Gardener - 4 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">☆</span>
+                    <span class="star">☆</span>
+                </div>
+                <a href="worker8.html"><button>View Profile</button></a>
+            </div>
+
+            <div class="worker-card">
+                <img src="worker9.jpg" alt="Worker Image">
+                <h3>Amit Joshi</h3>
+                <p>Gardener - 15 years experience</p>
+                <div class="rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <a href="worker9.html"><button>View Profile</button></a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

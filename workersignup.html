@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worker Signup</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        background-color: #f8f8f8;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        width: 100%;
+        padding: 20px;
+      }
+      label {
+        font-weight: bold;
+        color: #333333;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin: 8px 0;
+        border: 1px solid #dddddd;
+        border-radius: 4px;
+      }
+      input[type="submit"] {
+        background-color: #002244;
+margin-left:250px;
+width:100px;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: background-color 0.3s ease;
+      }
+      input[type="submit"]:hover {
+        background-color: orange;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <form action="wokersignup.php" method="post">
+        <label for="aadhar-number">AADHAR NUMBER:</label>
+        <input type="text" id="aadhar-number" name="aadhar-number" required />
+
+        <label for="name">NAME:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="username">USERNAME:</label>
+        <input type="text" id="username" name="username" required />
+
+        <label for="password">PASSWORD:</label>
+        <input type="password" id="password" name="password" required />
+
+        <label for="confirm-password">CONFIRM PASSWORD:</label>
+        <input
+          type="password"
+          id="confirm-password"
+          name="confirm-password"
+          required
+        />
+
+        <label for="contact">CONTACT:</label>
+        <input type="tel" id="contact" name="contact" required />
+
+        <label for="email">EMAIL:</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="age">AGE:</label>
+        <input type="number" id="age" name="age" required min="1" />
+
+        <label for="experience">EXPERIENCE (IN YEARS):</label>
+        <input
+          type="number"
+          id="experience"
+          name="experience"
+          required
+          min="0"
+        />
+
+        <label for="work-type">CHOOSE WORK TYPE:</label>
+        <select id="work-type" name="work-type" required>
+          <option value="" disabled selected>Select Work Type</option>
+          <option value="household-work">Household Work</option>
+          <option value="electrician-work">Electrician Work</option>
+          <option value="beauty">Beauty</option>
+        </select>
+
+        <input type="submit" value="SIGNUP" />
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Login Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      .content {
+        position: relative;
+        text-align: center;
+        padding: 40px;
+        background-color: #f8f8f8;
+        width: 300px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 16px;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 16px;
+      }
+
+      input[type="submit"] {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 5px;
+        background-color: #002244;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        background-color: orange;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .signup-link {
+        margin-top: 20px;
+        display: block;
+        font-size: 14px;
+      }
+
+      .signup-link a {
+        text-decoration: none;
+        color: #002244;
+      }
+
+      .signup-link a:hover {
+        color: orange;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <h1>Login Form</h1>
+      <form action="userlogin.php" method="POST">
+        <label>USER NAME:</label>
+        <input type="text" name="username" required /><br /><br />
+
+        <label>PASSWORD:</label>
+        <input type="password" name="password" required /><br /><br />
+
+        <input type="submit" value="SUBMIT" />
+      </form>
+
+      <div class="signup-link">
+        Don't have an account? <a href="usersignup.html">Sign up</a>
+      </div>
+    </div>
+  </body>
+</html>

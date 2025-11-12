@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        height: 100vh;
+        margin: 0;
+        background-color: #f8f8f8;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .background-image {
+        position: absolute; /* Position the image absolutely */
+        top: 0; /* Top of the page */
+        left: 0; /* Left of the page */
+        width: 100%; /* Full width of the page */
+        height: 80%; /* Full height of the page */
+        object-fit: cover; /* Scale the image to cover the page */
+      }
+
+      .content {
+        position: relative;
+        z-index: 1; /* Ensure content is above the background */
+        text-align: center;
+        padding-top: 530px; /* Space from the top */
+      }
+
+      .row {
+        display: flex; /* Use flexbox for horizontal layout */
+        justify-content: center; /* Center the items */
+        margin-top: 50px; /* Space between title and buttons */
+      }
+
+      .col {
+        width: 250px; /* Fixed width for buttons */
+        margin: 0 20px; /* Space between buttons */
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 15px;
+        border-radius: 7px;
+        text-decoration: none;
+        color: white;
+        text-align: center;
+        font-size: 15px;
+        background-color: #f5f5f5;
+      }
+
+      .fb {
+        background-color: #002244; /* Facebook color */
+      }
+
+      .twitter {
+        background-color: #002244; /* Twitter color */
+      }
+
+      .btn:hover {
+        opacity: 0.6; /* Slightly change opacity on hover */
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="content">
+      <div class="row">
+        <div class="col">
+          <a href="login.html" class="btn fb">
+            <!-- Ensure this path is correct -->
+            <i class="fa fa-drivers-license-o"></i>&nbsp;LOGIN AS WORKER
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="login.html" class="btn twitter">
+            <i class="fa fa-user-plus"></i>&nbsp;LOGIN AS USER
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

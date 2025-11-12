@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Worker's Hub</title>
+<style>
+body {
+    margin: 0;
+    font-family: PT Serif;
+    background-color: black;
+}
+
+h1, h2 {
+    margin: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    color: white;
+    padding: 15px 50px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 97%;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo {
+    height: 50px;
+    margin-right: 10px;
+}
+
+.navbar-brand h1 {
+    font-size: 30px;
+    color: #f29d8e;
+}
+
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    color: #f29d8e;
+}
+
+.navbar-links li {
+    margin: 2px 30px; /* Vertical and right margin */
+    margin-left: 10px; /* Add left margin for spacing */
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #f29d8e;
+    font-size: 18px;
+}
+
+
+.navbar-links a:hover {
+    text-decoration: underline;
+}
+
+.navbar .search-input {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30%;
+        }
+
+        .navbar .search-input input {
+            padding: 10px;
+            width: 50%;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .navbar .search-input button {
+            padding: 9px 15px;
+            background-color: black;
+            border: none;
+           color: #f29d8e;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+/* Grid Layout for Services */
+.service-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Adjust to fit available space */
+    gap: 20px; /* Space between service boxes */
+    justify-content: space-between;
+}
+
+/* Single Service Box */
+.service-box {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 15px;
+    transition: transform 0.3s ease;
+height:200px;
+}
+
+.service-box:hover {
+    transform: translateY(-5px);
+}
+
+.service-box img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.service-box h3 {
+    font-size: 18px;
+    margin-top: 10px;
+   color:#6a0dad;
+}
+.service-link {
+    text-decoration: none;
+    color: inherit; /* This keeps the text color as inherited */
+}
+
+        /* Right-side image grid */
+        .image-grid {
+            width: 51%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .image-frame {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            height: 180px;
+            width: 100%;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+
+.main-section {
+    background-size: cover;
+    background-position: center;
+    height: 90vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start; /* Align items to the top */
+    color: black;
+    padding: 0 30px;
+    padding-top: 90px; /* Adds more space at the top */
+    transition: background-image 1s ease-in-out; /* Smooth transition for background image */
+}
+.main-section:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 0, 0);
+    z-index: 1;
+}
+
+.main-section .content {
+    position: relative;
+    z-index: 2; /* Ensures it stays above the blur */
+    padding: 250px 40px; /* Adjust padding to position content */
+    max-width: 50%; /* Restrict width to fit the blur part */
+    color: black; /* Darker color for visibility */
+}
+
+.main-section h2 {
+    font-size: 48px; /* Larger size for main heading */
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: black; /* Dark color for the heading */
+}
+
+.main-section .underline {
+    width: 50px;
+    height: 5px;
+    background-color: red;
+    margin-bottom: 20px;
+}
+
+.main-section p {
+    font-size: 18px; /* Larger size for subtext */
+    color: black; /* Dark color for the paragraph */
+}
+
+/* Edit/Layout buttons (optional) */
+.edit-buttons {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-buttons button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.edit-buttons button:hover {
+    background-color: #555;
+}
+.about {
+    display: flex;
+    align-items: center; /* Center items vertically */
+    justify-content: left; /* Center items horizontally */
+    margin-top: 80px; /* Space above the section */
+    padding-top: 150px; /* Additional space at the top */
+    width: 100%; /* Full width of the container */
+    max-width: 1200px; /* Max width for better layout */
+    margin-left: auto; /* Centering the section */
+    margin-right: auto; /* Centering the section */
+    text-align: left; /* Center text within the content area */
+    margin-bottom: 10px;
+    font-size: 26px;
+}
+
+.about img {
+    width: 700px; /* Adjust width as needed */
+    height: 500px; /* Maintain aspect ratio */
+    margin-right: 150px; /* Space between image and content */
+    box-shadow: 0 4px 8px rgba(0.6, 0.6, 0.6, 0.6); /* Shadow effect */
+}
+
+.about-content {
+    flex: 1; /* Allow the content to take the remaining space */
+    color: #333; /* Text color for the content */
+font-size:26px;
+color: white;
+}
+.about .underline {
+    width: 50px;
+    height: 5px;
+    background-color: red;
+    margin-bottom: 50px;
+margin-top:25px;
+}
+/* Styling for the reverse layout (image left, content right) */
+.about.reverse {
+       display: flex;
+    align-items: center; /* Center items vertically */
+    justify-content: left; /* Center items horizontally */
+    margin-top: 80px; /* Space above the section */
+    width: 100%; /* Full width of the container */
+    max-width: 1300px; /* Max width for better layout */
+    margin-left: auto; /* Centering the section */
+    margin-right: 10px; /* Centering the section */
+    text-align: left; /* Center text within the content area */
+font-size:26px;
+color: white;
+}
+
+.about.reverse img {
+    width: 800px; /* Adjust width as needed */
+    height: 500px; /* Maintain aspect ratio */
+    margin-right: 180px; /* Space between image and content */
+    box-shadow: 0 4px 8px rgba(0.6, 0.6, 0.6, 0.6); /* Shadow effect */
+}
+.about.reverse .underline {
+    width: 50px;
+    height: 5px;
+    background-color: red;
+margin-top:25px;
+    margin-bottom: 50px;
+}
+
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px;
+        }
+
+        .main-wrapper h2 {
+            text-align: left;
+            margin: 20px 0;
+            padding: 20px;
+            font-size: 26px;
+            color: white;;
+        }
+
+        .main-wrapper h1 {
+            font-size: 34px;
+            color: white;;
+            margin-bottom: 50px;
+padding-top:80px;
+            text-align: center;
+        }
+
+        .main-wrapper h3 {
+            font-size: 20px;
+        }
+
+.main-wrapper a {
+            font-size: 18px;
+        }
+ .footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 30px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .footer h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px;
+            background-color: #222;
+            color: white;
+            font-size: 12px;
+        }
+.suggestions-list {
+    position: absolute;
+    width: 20%;
+margin-top:100px;
+    max-height: 200px;
+    background-color: #333;
+    overflow-y: auto;
+    z-index: 1000;
+    color: #f29d8e;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+    color: #f29d8e;
+}
+
+.suggestion-item:hover {
+    background-color: #555;
+}
+
+</style>
+</head>
+<body> 
+    <nav class="navbar">
+    <div class="navbar-brand">
+        <img src="index1.jpg" alt="Logo" style="height: 50px; margin-right: 10px;"> <!-- Add your logo here -->
+        <h1>Worker's Hub</h1>
+    </div>
+<div class="search-input">
+    <input type="text" id="search-query" placeholder="Search..." oninput="showSuggestions()">
+    <button onclick="performSearch()">Search</button>
+    <div id="suggestions" class="suggestions-list"></div>
+</div>
+        <ul class="navbar-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="worker.html">Worker</a></li>
+            <li><a href="#service">Services</a></li>
+<li><a href="signup.html">Signup</a></li>
+            <li><a href="loginsignup.html">Login</a></li>
+        </ul>
+    </nav>
+    <section class="main-section" style="background-image: url('1.1.avif');">
+        <div class="content">
+            <h2>Home Services at your Doorstep</h2>
+            <div class="underline"></div>
+            <p>Find the Perfect Worker for Your Needs</p>
+        </div>
+    </section>
+    <section class="about" id="about"> <!-- ID added -->
+        <img src="2.png" alt="About Us"> <!-- Replace with your image source -->
+        <div class="about-content">
+            <h2>About Us</h2>
+            <div class="underline"></div> <!-- Underline added here -->
+            <p>Our platform connects users with skilled workers for various tasks. Whether you need a handyman, a cleaner, or a tutor, we have the right professional for you. Our goal is to ensure a seamless experience for both users and workers, providing quick communication and reliable service.</p>
+        </div>
+    </section>
+<section class="about reverse">
+    <div class="about-content">
+        <h2>Join Us Today</h2>
+        <div class="underline"></div> <!-- Underline added here -->
+        <p>Become a Part of Our Growing Community</p>
+    </div>
+    <img src="3.jpeg" alt="Our Mission"> <!-- Replace with your image source -->
+</section>
+<div class="main-wrapper" id="service">
+<h1>Our Services</h1>
+    <h2>Household</h2>
+    <div class="service-layout">
+        <!-- Service Box 1: Household Services -->
+<a href="bathroomcleaning.html" class="service-link">
+    <div class="service-box">
+        <img src="b1.jpeg" alt="Bathroom">
+        <h3>Bathroom</h3>
+    </div>
+</a>
+        <!-- Service Box 2: Carpenter Services -->
+<a href="kitchencleaning.html" class="service-link">
+        <div class="service-box">
+            <img src="b2.jpg" alt="Kitchen">
+            <h3>Kitchen</h3>
+        </div>
+</a>
+<a href="fullhome.html" class="service-link">
+        <div class="service-box">
+            <img src="b3.webp" alt="Full Home">
+            <h3>Full Home</h3>
+        </div>
+</a>
+<a href="sofacarpet.html" class="service-link">
+        <div class="service-box">
+            <img src="b4.jpeg" alt="Sofa and carpet">
+            <h3>Sofa and carpet</h3>
+        </div>
+</a>
+<a href="gardening.html" class="service-link">
+        <div class="service-box">
+            <img src="b6.webp" alt="Gardening">
+            <h3>Gardening</h3>
+        </div>
+</a>
+    </div>
+</div>
+<div class="main-wrapper" id="service">
+    <h2>Electrical</h2>
+    <div class="service-layout">
+<a href="acrepair.html" class="service-link">
+        <div class="service-box">
+            <img src="e1.webp" alt="AC Repair and service">
+            <h3>AC Repair and service</h3>
+        </div>
+</a>
+<a href="washingmachine.html" class="service-link">
+        <div class="service-box">
+            <img src="e2.webp" alt="Washing machine">
+            <h3>Washing machine</h3>
+        </div>
+</a>
+<a href="geyser.html" class="service-link">
+        <div class="service-box">
+            <img src="e3.jpg" alt="Geyser Repair and Service">
+            <h3>Geyser Repair and Service</h3>
+        </div>
+</a>
+<a href="tv.html" class="service-link">
+        <div class="service-box">
+            <img src="e4.jpg" alt="Television">
+            <h3>Television</h3>
+        </div>
+</a>
+<a href="fridge.html" class="service-link">
+        <div class="service-box">
+            <img src="e5.jpg" alt="Refrigerator and Microwave">
+            <h3>Refrigerator and Microwave</h3>
+        </div>
+</a>
+    </div>
+</div>
+<div class="main-wrapper" id="service">
+    <h2>Beauty</h2>
+    <div class="service-layout">
+<a href="waxing.html" class="service-link">
+        <div class="service-box">
+            <img src="h1.jpg" alt="Waxing">
+            <h3>Waxing</h3>
+        </div>
+</a>
+<a href="pedicure.html" class="service-link">
+        <div class="service-box">
+            <img src="h2.jpg" alt="Pedicure">
+            <h3>Pedicure</h3>
+        </div>
+</a>
+<a href="manicure.html" class="service-link">
+        <div class="service-box">
+            <img src="h3.jpeg" alt="Manicure">
+            <h3>Manicure</h3>
+        </div>
+</a>
+<a href="haircare.html" class="service-link">
+        <div class="service-box">
+            <img src="h4.avif" alt="Hair care">
+            <h3>Hair care</h3>
+        </div>
+</a>
+<a href="facials.html" class="service-link">
+        <div class="service-box">
+            <img src="h5.webp" alt="Facial and cleanup">
+            <h3>Facial and cleanup</h3>
+        </div>
+</a>
+    </div>
+</div>
+    <script>
+        let currentBackgroundIndex = 0;
+        const backgrounds = [
+            "1.1.avif",
+"1.7.webp",
+"1.2.avif",
+"1.3.jpg",
+"1.5.webp",
+"1.4.jpg",
+"1.6.webp"
+        ];
+        function changeBackground() {
+            const mainSection = document.querySelector('.main-section');
+            currentBackgroundIndex = (currentBackgroundIndex + 1) % backgrounds.length;
+            mainSection.style.backgroundImage = `url('${backgrounds[currentBackgroundIndex]}')`;
+        }
+        setInterval(changeBackground, 2000);
+   const serviceMap = {
+            'bathroom': 'bathroomcleaning.html',
+            'kitchen': 'kitchencleaning.html',
+            'full home': 'fullhome.html',
+            'sofa': 'sofacarpet.html',
+            'carpet': 'sofacarpet.html',
+            'gardening': 'gardening.html',
+            'ac repair': 'acrepair.html',
+            'washing machine': 'washingmachine.html',
+            'geyser': 'geyser.html',
+            'television': 'tv.html',
+            'fridge': 'fridge.html',
+            'microwave': 'fridge.html',
+            'waxing': 'waxing.html',
+            'pedicure': 'pedicure.html',
+            'manicure': 'manicure.html',
+            'hair care': 'haircare.html',
+            'facial': 'facials.html',
+            'cleanup': 'facials.html'
+        };
+
+        // Function to perform search based on the query
+        function performSearch() {
+            const query = document.getElementById('search-query').value.toLowerCase().trim();
+            if (serviceMap[query]) {
+                window.location.href = serviceMap[query];
+            } else {
+                alert('Service not found. Please try searching for a valid service.');
+            }
+        }
+
+        // Function to show suggestions as the user types
+        function showSuggestions() {
+            const query = document.getElementById('search-query').value.toLowerCase().trim();
+            const suggestionsContainer = document.getElementById('suggestions');
+            suggestionsContainer.innerHTML = ''; // Clear previous suggestions
+
+            if (query === '') return; // Exit if query is empty
+
+            // Filter services based on the query
+            const suggestions = Object.keys(serviceMap).filter(service =>
+                service.toLowerCase().startsWith(query)
+            );
+
+            // Display matching suggestions
+            if (suggestions.length > 0) {
+                suggestions.forEach(service => {
+                    const suggestionItem = document.createElement('div');
+                    suggestionItem.classList.add('suggestion-item');
+                    suggestionItem.textContent = service;
+                    suggestionItem.onclick = () => {
+                        document.getElementById('search-query').value = service;
+                        performSearch();
+                    };
+                    suggestionsContainer.appendChild(suggestionItem);
+                });
+            }
+        }
+</script>
+<footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Home Services</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#service">Services</a></li>
+                    <li><a href="worker.html">Worker</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Policy</h3>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="refund.html">Refund Policy</a></li>
+                    <li><a href="cancellation.html">Cancellation Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+<div>
+        <h3>Follow Us</h3>
+        <ul>
+            <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+            <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+            <li><a href="#"><i class="fab fa-telegram"></i> Telegram</a></li>
+        </ul>
+    </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 ThePetNest. All Rights Reserved.
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sofa</title>
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      justify-content:center;
+      font-family: Arial, sans-serif;
+    }
+
+    .background-iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      z-index: -1; /* Send iframe behind the modal */
+    }
+
+/* Modal Background */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* Adds a semi-transparent background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+    /* Modal Content */
+    .modal-content {
+      background-color: #fff;
+      padding: 50px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5em;
+      cursor: pointer;
+    }
+
+    .service-time {
+      color: #777;
+      font-size: 0.9em;
+      margin-bottom: 20px;
+    }
+
+    .options h3 {
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .options label {
+      display: block;
+      margin: 10px 0;
+      font-size: 1em;
+    }
+
+    .price-section {
+      margin-top: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+
+    .add-to-cart {
+justify-content:center;
+      width: 150px;
+      padding: 10px;
+      font-size: 1em;
+      background-color: #6a0dad;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .add-to-cart:hover {
+      background-color: #5a009a;
+    }
+  </style>
+</head>
+<body>
+<iframe class="background-iframe" src="sofacarpet.html"></iframe>
+<!-- Modal Structure -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Sofa & Carpet Cleaning</h2>
+    <p class="service-time">Service time: 60 mins</p>
+
+    <!-- Sofa Options -->
+    <div class="options">
+      <h3>Sofa</h3>
+      <label><input type="radio" name="sofa" value="669" checked onclick="updatePrice()"> 3 seater - ₹669</label>
+      <label><input type="radio" name="sofa" value="799" onclick="updatePrice()"> 4 seater - ₹799</label>
+      <label><input type="radio" name="sofa" value="899" onclick="updatePrice()"> 5 seater - ₹899</label>
+      <label><input type="radio" name="sofa" value="1049" onclick="updatePrice()"> 6 seater - ₹1,049</label>
+      <label><input type="radio" name="sofa" value="1249" onclick="updatePrice()"> 7 seater - ₹1,249</label>
+      <label><input type="radio" name="sofa" value="0" onclick="updatePrice()"> I don't need sofa</label>
+    </div>
+
+    <!-- Total Price Display -->
+    <div class="price-section">
+      <h3>Total Price: ₹<span id="total-price">1318</span></h3>
+    </div>
+
+    <!-- Add to Cart Button -->
+    <button class="add-to-cart">Add to cart</button>
+  </div>
+</div>
+
+<script>
+  const basePrice = 1318; // Base price for carpet
+
+  // Function to open the modal
+  function openModal() {
+    document.getElementById("modal").style.display = "flex";
+    updatePrice(); // Call updatePrice to ensure the displayed price is correct when modal opens
+  }
+
+  // Function to close the modal
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  // Function to update the total price based on selected sofa option
+  function updatePrice() {
+    const selectedSofa = document.querySelector('input[name="sofa"]:checked').value;
+    const totalPrice = basePrice + parseInt(selectedSofa);
+    document.getElementById("total-price").textContent = totalPrice;
+  }
+</script>
+
+</body>
+</html>

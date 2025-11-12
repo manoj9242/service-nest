@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Signup</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        display: flex;
+        background-color: #f8f8f8;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 35%; /* Adjusted width for better responsiveness */
+        max-width: 800px; /* Set a maximum width */
+      }
+
+      .form-container {
+        flex: 1; /* Equal flex value for equal sizing */
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333333;
+      }
+
+      label {
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555555;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      input[type="number"],
+      input[type="tel"],
+      input[type="email"],
+      select,
+      input[type="file"] {
+        width: calc(100% - 10px); /* Slightly smaller width */
+        padding: 5px;
+        margin-bottom: 8px;
+        border: 1px solid #dddddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+
+      button[type="submit"] {
+        background-color: #002244; /* Button background color */
+        color: white; /* Button text color */
+        padding: 12px 20px; /* Button padding */
+        border: none; /* No border */
+        border-radius: 5px; /* Rounded corners */
+        cursor: pointer; /* Pointer cursor on hover */
+        width: auto; /* Width of the button */
+        font-size: 15px; /* Font size of the button text */
+        transition: background-color 0.3s ease; /* Transition effect */
+      }
+
+      button[type="submit"]:hover {
+        background-color: orange; /* Change hover color */
+      }
+
+      .button-container {
+        display: flex; /* Enables flexbox */
+        justify-content: center; /* Centers horizontally */
+        margin-top: 20px; /* Adds spacing above the button */
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column; /* Stack on smaller screens */
+          width: 70%;
+          max-width: none; /* Remove max-width for mobile */
+          border-radius: 8px; /* Keep rounded corners */
+          box-shadow: none; /* Optional shadow removal on mobile */
+        }
+
+        .form-container {
+          padding: 10px; /* Less padding on mobile */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="form-container">
+        <h1>User Signup</h1>
+        <!-- Updated action to point to usersignupphp.php -->
+        <form action="usersign.php" method="POST">
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required />
+
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required />
+
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required />
+
+          <label for="confirm-password">Confirm Password:</label>
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirm-password"
+            required
+          />
+
+          <label for="contact">Contact:</label>
+          <input type="tel" id="contact" name="contact" required />
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+
+          <div class="button-container">
+            <button type="submit">SIGNUP</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

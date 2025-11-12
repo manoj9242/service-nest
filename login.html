@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .content {
+            position: relative; /* Relative to allow z-index to work */
+            z-index: 0; /* Ensure content is above the background */
+            text-align: center;
+            padding: 40px; /* Space around content */
+            background-color:#F8F8F8; /* Slightly transparent white background for better readability */
+            width: 300px; /* Fixed width for form */
+        }
+
+        h1 {
+            margin-bottom: 40px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: calc(100% - 20px); /* Full width minus padding */
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Include padding and border in element's total width and height */
+        }
+
+        button[type="submit"] {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            background-color: #002244;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            margin: 0 10px; /* Spacing between buttons */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effect */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+        }
+
+        button[type="submit"]:hover {
+            background-color: orange; /* Darker green on hover */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0); /* Increase shadow on hover */
+        }
+
+        /* Style for the Sign-up link */
+        .signup-link {
+            margin-top: 20px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            text-decoration: none;
+            color: #002244;
+        }
+
+        .signup-link a:hover {
+            color: orange; /* Change color on hover */
+        }
+    </style>
+    <script>
+        function handleLogin(event) {
+            event.preventDefault(); // Prevent default form submission
+           
+           // Here you can add any validation or processing logic if needed
+           
+           // Redirect to home.html
+           window.location.href = 'home.html'; 
+        }
+    </script>
+</head>
+<body>
+    
+    <div class="content">
+        <h1>LOGIN</h1>
+        <form onsubmit="handleLogin(event)"> <!-- Added onsubmit event -->
+            <label for="username">USERNAME</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">LOGIN</button> <!-- Submit Button -->
+        </form>
+
+        <!-- Sign-up link -->
+        <div class="signup-link">
+            Don't have an account? <a href="signup.html">Sign up</a>
+        </div>
+    </div>
+</body>
+</html>

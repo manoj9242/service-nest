@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Worker's Hub</title>
+<style>
+style
+body {
+    margin: 0;
+    font-family: PT Serif;
+    background-color: white;
+    overflow-x: hidden; /* Prevent horizontal overflow */
+}
+
+
+h1, h2 {
+    margin: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e1e1e;
+    color: white;
+    padding: 15px 50px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 97%;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo {
+    height: 50px;
+    margin-right: 10px;
+}
+
+.navbar-brand h1 {
+    font-size: 30px;
+    color: #f29d8e;
+}
+
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    color: #f29d8e;
+}
+
+.navbar-links li {
+    margin: 2px 30px; /* Vertical and right margin */
+    margin-left: 10px; /* Add left margin for spacing */
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #f29d8e;
+    font-size: 18px;
+}
+
+
+.navbar-links a:hover {
+    text-decoration: underline;
+}
+
+.navbar .search-input {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30%;
+        }
+
+        .navbar .search-input input {
+            padding: 10px;
+            width: 50%;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .navbar .search-input button {
+            padding: 9px 15px;
+            background-color: black;
+            border: none;
+           color: #f29d8e;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+.service-selection-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 350px;
+    padding: 20px;
+    border: 2px solid #000;
+    border-radius: 8px;
+    margin-left: -10px;
+margin-top: 130px;
+    position: fixed; /* This makes it stay in the viewport permanently */
+    top: 150px; /* Distance from the top of the viewport */
+    left: 80px; /* Adjust left position if needed */
+    z-index: 10; /* Ensure it’s on top of other content */
+    background-color: white; /* Background to ensure readability */
+}
+
+
+
+      .service-selection-container h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      .service-selection-container hr {
+        margin: 10px 0;
+        border: none;
+        border-top: 1px solid #ddd;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        justify-items: center;
+      }
+
+      .service-item {
+        text-align: center;
+      }
+
+      .service-item img {
+        width: 50px;
+        height: 50px;
+        border-radius: 5px;
+        margin-bottom: 5px;
+      }
+
+      .service-item p {
+        font-size: 16px;
+        color: #333;
+        margin-top: 5px;
+color:#6a0dad;
+      }
+
+.heading-section {
+    width: 387px;
+    text-align: left;
+    margin-top: 10px; /* Adjust to set spacing from the top */
+    margin-right: 150px;
+    padding: 50px;
+    position: fixed; /* Makes it sticky */
+    top: 100px; /* Controls how far down it sits in the viewport */
+    left: 30px; /* Adjust this based on your layout to avoid overlap */
+    z-index: 10; /* Ensures it stays on top of other elements */
+    background-color: white; /* Background for readability if overlapping content */
+}
+      .slideshow-container {
+        position: relative;
+        margin-top: 200px;
+        max-width: 800px;
+        height: 400px;
+        margin-left: 600px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .slide {
+        display: none;
+        width: 100%;
+        height: 100%;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .prev,
+      .next {
+        position: absolute;
+        top: 50%;
+        width: auto;
+        padding: 16px;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        cursor: pointer;
+        border-radius: 0 3px 3px 0;
+        user-select: none;
+        transform: translateY(-50%);
+      }
+
+      .prev {
+        left: 0;
+        border-radius: 3px 0 0 3px;
+      }
+
+      .next {
+        right: 0;
+        border-radius: 0 3px 3px 0;
+      }
+
+      .dot-container {
+        text-align: center;
+        margin-top: 15px;
+margin-left:500px;
+margin-bottom:50px;
+      }
+
+      .dot {
+        height: 15px;
+        width: 15px;
+        margin: 0 5px;
+        background-color: #bbb;
+        border-radius: 50%;
+        display: inline-block;
+        transition: background-color 0.3s;
+      }
+
+      .active {
+        background-color: #6a0dad;
+      }
+.cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 500px; /* Adjust the width */
+    height: 300px; /* Set a fixed height for scrolling */
+    margin-left: 510px;
+}
+
+      .card {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        background-color: white;
+        padding: 20px;
+        margin-bottom: 0px;
+        width: 100%;
+      }
+
+      .card-content {
+        flex: 1;
+      }
+
+      .card-content h3 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .price {
+        margin: 5px 0;
+      }
+
+      .description {
+        font-size: 12px;
+        color: #555;
+        margin: 10px 0;
+      }
+
+      .description li {
+        margin-bottom: 5px;
+      }
+
+      .view-details {
+        color: #6a0dad;
+        text-decoration: none;
+      }
+
+      .add-btn {
+        background-color: #fff;
+        color: #6a0dad;
+        border: 2px solid #6a0dad;
+        border-radius: 20px;
+        padding: 5px 15px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .add-btn:hover {
+        background-color: #6a0dad;
+        color: white;
+      }
+
+      .rating span {
+        color: purple;
+        font-weight: bold;
+        margin-right: 5px;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 10px 0;
+      }
+
+.cart-container {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 150px;
+  width: 100px;
+}
+
+.carts-wrapper {
+  width: 100px;
+  position: fixed; /* Change to fixed to make it sticky */
+  top: 750px; /* Distance from the top of the viewport */
+  right: 50px; /* Distance from the right of the page */
+  z-index: 10; /* Keeps it above other content */
+}
+
+.cart-section {
+  width: 350px; /* Smaller width */
+  padding: 20px;
+  background-color: white;
+  border: 2px solid #000; /* Solid border instead of box shadow */
+  border-radius: 8px;
+  position: absolute; /* Position the cart absolutely */
+  right: 50px; /* Distance from the right of the page */
+  top: 750px; /* Adjust top position to place it below the navbar */
+
+}
+
+
+.cart-section h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+#cart-items p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+#cart-items .cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.checkout-btn {
+  background-color: #6a0dad;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.checkout-btn:hover {
+  background-color: #5a009a;
+}
+
+#cart-total {
+  margin-top: 20px;
+}
+
+.offers-section {
+    width: 300px;
+    margin-left: 1100px;
+    padding: 20px;
+    background-color: #ffe6e1;
+    border: 2px solid #f29d8e;
+    border-radius: 10px;
+    text-align: center;
+    color: #1e1e1e;
+}
+
+
+.offers-section h2 {
+    font-size: 26px;
+    color: #f29d8e;
+    margin-bottom: 20px;
+}
+
+.offer {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+}
+
+.offer h3 {
+    font-size: 20px;
+    color: #6a0dad;
+    margin-bottom: 8px;
+}
+
+.offer p {
+    font-size: 16px;
+    color: #333;
+}
+.suggestions-list {
+    position: absolute;
+    width: 20%;
+margin-top:100px;
+    max-height: 200px;
+    background-color: #333;
+    overflow-y: auto;
+    z-index: 1000;
+    color: #f29d8e;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+    color: #f29d8e;
+}
+
+.suggestion-item:hover {
+    background-color: #555;
+}
+
+ .footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 30px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .footer h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px;
+            background-color: #222;
+            color: white;
+            font-size: 12px;
+        }
+</style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="navbar-brand">
+        <img src="index1.jpg" alt="Logo" style="height: 50px; margin-right: 10px;"> <!-- Add your logo here -->
+        <h1>Worker's Hub</h1>
+    </div>
+<div class="search-input">
+    <input type="text" id="search-query" placeholder="Search..." oninput="showSuggestions()">
+    <button onclick="performSearch()">Search</button>
+    <div id="suggestions" class="suggestions-list"></div>
+</div>
+        <ul class="navbar-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="home.html">About</a></li>
+        <li><a href="worker.html">Worker</a></li>
+        <li><a href="home.html">Services</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+    <div class="heading-section">
+      <h1>GARDENING</h1>
+    </div>
+
+<div class="service-selection-container">
+    <h3>Select a service</h3>
+    <hr>
+     <div class="service-grid">
+      <div class="service-item">
+  <a href="bathroomcleaning.html">
+    <img src="b1.jpeg" alt="Bathroom cleaning">
+  </a>
+  <p style="font-size: 14px; text-align: center;">Bathroom Cleaning</p>
+</div>
+<div class="service-item">
+  <a href="kitchencleaning.html">
+    <img src="b2.jpg" alt="Kitchen cleaning">
+  </a>
+  <p style="font-size: 14px; text-align: center;">Kitchen<br> Cleaning</p>
+</div>
+
+      <div class="service-item">
+<a href="fullhome.html">
+        <img src="b3.webp" alt="Full home">
+</a>
+  <p style="font-size: 14px; text-align: center;">Full Home Cleaning</p>
+      </div>
+<div class="service-item">
+<a href="sofacarpet.html">
+        <img src="b4.jpeg" alt="Sofa and carpet">
+</a>
+  <p style="font-size: 14px; text-align: center;">Sofa & Carpet Cleaning</p>
+      </div>
+<div class="service-item">
+<a href="gardening.html">
+        <img src="b6.webp" alt="Gardening">
+</a>
+  <p style="font-size: 14px; text-align: center;">Gardening</p>
+      </div>
+    </div>
+  </div>
+    <!-- Image Slideshow Section -->
+    <div class="slideshow-container">
+      <div class="slide">
+        <img src="a.jpg" alt="Slide 1" />
+      </div>
+      <div class="slide">
+        <img src="b.avif" alt="Slide 2" />
+      </div>
+      <div class="slide">
+        <img src="c.avif" alt="Slide 3" />
+      </div>
+      <div class="slide">
+        <img src="d.jpg" alt="Slide 4" />
+      </div>
+      <div class="slide">
+        <img src="e.jpg" alt="Slide 5" />
+      </div>
+    </div>
+    </div>
+    <!-- Dots for slide indication -->
+    <div class="dot-container">
+      <span class="dot" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
+      <span class="dot" onclick="currentSlide(3)"></span>
+      <span class="dot" onclick="currentSlide(4)"></span>
+      <span class="dot" onclick="currentSlide(5)"></span>
+    </div>
+<div class="cards-wrapper">
+<h2>GARDENING PACKAGES</h2><br>
+<div class="card" data-title="Basic Gardening Care" data-price="599">
+    <div class="card-content">
+        <h3>Basic Gardening Care</h3>
+        <div class="price">Starts at ₹599</div>
+<p>• Trimming & pruning of plants<br>
+• Soil aeration and basic weeding</p>
+        <a href="#" class="view-details">View details</a>
+    </div>
+    <button class="add-btn">Add</button>
+</div>
+<hr />
+<div class="card" data-title="Lawn & Plant Maintenance" data-price="999">
+    <div class="card-content">
+<h3>Lawn & Plant Maintenance</h3>
+<div class="price">₹999 • 90 mins</div><br>
+<a href="package.html" class="view-details">Edit Your Package</a>
+    </div>
+    <button class="add-btn">Add</button>
+</div>
+<hr />
+<h2>LAWN CARE</h2><br>
+    <div class="card" data-title="Lawn Mowing" data-price="399">
+        <div class="card-content">
+            <h3>Lawn Mowing</h3>
+            <div class="price">Starts at ₹399</div>
+<p>• Professional lawn mowing for an even, healthy look<br>
+• Clipping removal and basic clean-up</p>
+            <a href="#" class="view-details">View details</a>
+        </div>
+        <button class="add-btn">Add</button>
+    </div>
+<hr />
+<div class="card" data-title="Weeding & Soil Care" data-price="499">
+    <div class="card-content">
+        <h3>Weeding & Soil Care</h3>
+        <div class="price">Starts at ₹499</div>
+<p>• Removal of unwanted weeds & pests<br>
+• Organic fertilizer application for soil nourishment</p>
+        <a href="#" class="view-details">View details</a>
+    </div>
+    <button class="add-btn">Add</button>
+</div>
+<hr />
+<h2>PLANT CARE</h2><br>
+    <div class="card" data-title="Plant Pruning & Shaping" data-price="549">
+        <div class="card-content">
+            <h3>Plant Pruning & Shaping</h3>
+            <div class="price">Starts at ₹549</div>
+<p>• Expert pruning for healthy growth<br>
+• Shaping for aesthetic appeal</p>
+            <a href="#" class="view-details">View details</a>
+        </div>
+        <button class="add-btn">Add</button>
+    </div>
+<hr />
+<h2>GARDEN CLEANING</h2><br>
+    <div class="card" data-title="Garden Cleanup" data-price="699">
+        <div class="card-content">
+            <h3>Garden Cleanup</h3>
+            <div class="price">Starts at ₹699</div>
+<p>• Removal of dried leaves, debris & waste<br>
+• Basic landscaping & tidying up</p>
+            <a href="#" class="view-details">View details</a>
+        </div>
+        <button class="add-btn">Add</button>
+    </div>
+</div>
+
+    <div class="cart-section">
+        <h2>Cart</h2>
+        <div id="cart-items">
+            <p>Your cart is empty</p>
+        </div>
+        <div id="cart-total" style="display:none;">
+            <hr>
+            <p>Total: ₹<span id="total-price">0</span></p>
+         <button class="checkout-btn" onclick="redirectToCheckout()">Checkout</button>
+        </div>
+    </div>
+<!-- Sofa and Carpet Cleaning Offers Section -->
+<div class="offers-section">
+    <h2>Exclusive Gardening Offers</h2>
+    <div class="offer">
+        <h3>20% Off on First Gardening Service</h3>
+        <p>Use code <strong>GARDEN20</strong> at checkout to enjoy 20% off your first service.</p>
+    </div>
+    <div class="offer">
+        <h3>Flat ₹250 Off on Lawn Maintenance</h3>
+        <p>Book a lawn maintenance service and get ₹250 off instantly.</p>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    let cartItems = [];
+    let totalPrice = 0;
+
+    const cartItemsContainer = document.getElementById('cart-items');
+    const totalPriceElement = document.getElementById('total-price');
+    const cartTotalContainer = document.getElementById('cart-total');
+    const addButtons = document.querySelectorAll('.add-btn');
+
+    addButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const card = button.closest('.card');
+            const title = card.getAttribute('data-title'); // Get title from data-title attribute
+            const price = parseFloat(card.getAttribute('data-price')); // Get price from data-price attribute
+
+            // Add item to the cart
+            cartItems.push({ title, price });
+
+            // Update total price
+            totalPrice += price;
+
+            // Update the cart UI
+            updateCartUI();
+        });
+    });
+
+    function updateCartUI() {
+        // Clear the cart items container
+        cartItemsContainer.innerHTML = '';
+
+        // Add each item to the cart container
+        cartItems.forEach((item, index) => {
+            const cartItem = document.createElement('div');
+            cartItem.classList.add('cart-item');
+            cartItem.innerHTML = `
+                <span>${item.title}</span>
+                <span>₹${item.price}</span>
+                <span class="delete-icon" data-index="${index}">❌</span>
+            `;
+            cartItemsContainer.appendChild(cartItem);
+        });
+
+        // Update the total price
+        totalPriceElement.textContent = totalPrice;
+
+        // Show cart total and checkout button if there are items
+        if (cartItems.length > 0) {
+            cartTotalContainer.style.display = 'block';
+        } else {
+            cartTotalContainer.style.display = 'none';
+        }
+
+        // Add event listeners to delete icons
+        const deleteIcons = document.querySelectorAll('.delete-icon');
+        deleteIcons.forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                const index = parseInt(e.target.getAttribute('data-index')); // Get item index
+                removeItemFromCart(index);
+            });
+        });
+    }
+
+    function removeItemFromCart(index) {
+        // Subtract the price of the item to be removed
+        totalPrice -= cartItems[index].price;
+
+        // Remove the item from the cartItems array
+        cartItems.splice(index, 1);
+
+        // Update the cart UI
+        updateCartUI();
+    }
+});
+function redirectToCheckout() {
+        // Assuming the checkout page is called checkout.html, update the URL as needed
+        window.location.href = "checkout.html";  // Replace "checkout.html" with the actual checkout page URL
+    }
+const serviceMap = {
+            'bathroom': 'bathroomcleaning.html',
+            'kitchen': 'kitchencleaning.html',
+            'full home': 'fullhome.html',
+            'sofa': 'sofacarpet.html',
+            'carpet': 'sofacarpet.html',
+            'gardening': 'gardening.html',
+            'ac repair': 'acrepair.html',
+            'washing machine': 'washingmachine.html',
+            'geyser': 'geyser.html',
+            'television': 'tv.html',
+            'fridge': 'fridge.html',
+            'microwave': 'fridge.html',
+            'waxing': 'waxing.html',
+            'pedicure': 'pedicure.html',
+            'manicure': 'manicure.html',
+            'hair care': 'haircare.html',
+            'facial': 'facials.html',
+            'cleanup': 'facials.html'
+        };
+
+        // Function to perform search based on the query
+        function performSearch() {
+            const query = document.getElementById('search-query').value.toLowerCase().trim();
+            if (serviceMap[query]) {
+                window.location.href = serviceMap[query];
+            } else {
+                alert('Service not found. Please try searching for a valid service.');
+            }
+        }
+
+        // Function to show suggestions as the user types
+        function showSuggestions() {
+            const query = document.getElementById('search-query').value.toLowerCase().trim();
+            const suggestionsContainer = document.getElementById('suggestions');
+            suggestionsContainer.innerHTML = ''; // Clear previous suggestions
+
+            if (query === '') return; // Exit if query is empty
+
+            // Filter services based on the query
+            const suggestions = Object.keys(serviceMap).filter(service =>
+                service.toLowerCase().startsWith(query)
+            );
+
+            // Display matching suggestions
+            if (suggestions.length > 0) {
+                suggestions.forEach(service => {
+                    const suggestionItem = document.createElement('div');
+                    suggestionItem.classList.add('suggestion-item');
+                    suggestionItem.textContent = service;
+                    suggestionItem.onclick = () => {
+                        document.getElementById('search-query').value = service;
+                        performSearch();
+                    };
+                    suggestionsContainer.appendChild(suggestionItem);
+                });
+            }
+        }
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    // Hide all slides and remove active class from dots
+    slides.forEach(slide => slide.style.display = 'none');
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    // Increment slide index and reset if necessary
+    slideIndex++;
+    if (slideIndex > slides.length) slideIndex = 1;
+
+    // Display the current slide and highlight the corresponding dot
+    slides[slideIndex - 1].style.display = 'block';
+    dots[slideIndex - 1].classList.add('active');
+
+    // Change slide every 3 seconds
+    setTimeout(showSlides, 3000);
+}
+
+</script>
+  </body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Payment</title>
+    <style>
+      /* General Layout */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        margin: 0;
+        padding: 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1000px;
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      .section-title {
+        font-size: 22px;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #6200ea;
+        padding-bottom: 5px;
+      }
+
+      .checkout-section,
+      .payment-options,
+      .payment-summary,
+      .payment-methods {
+        margin-bottom: 25px;
+      }
+
+      /* Cart Section */
+      .cart-section {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+      }
+
+      #cart-items {
+        padding: 10px;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .checkout-btn {
+        background-color: #6200ea;
+        color: #fff;
+        padding: 12px 20px;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        width: 100%;
+        transition: background-color 0.3s;
+        font-size: 16px;
+      }
+
+      .checkout-btn:hover {
+        background-color: #3700b3;
+      }
+
+      /* Payment Summary */
+      .payment-summary {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .summary-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        font-size: 18px;
+        border-top: 1px solid #ddd;
+        padding-top: 10px;
+      }
+
+      /* Payment Methods */
+      .payment-methods {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .payment-method {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        transition: transform 0.3s, background-color 0.3s;
+        width: 150px;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .payment-method:hover {
+        transform: scale(1.05);
+        background-color: #f0f0f0;
+      }
+
+      .payment-method img {
+        width: 50px;
+        margin-bottom: 10px;
+      }
+
+      .payment-method span {
+        font-weight: bold;
+        font-size: 14px;
+        color: #333;
+      }
+
+      /* Amount to Pay */
+      .amount-to-pay {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #ddd;
+      }
+
+      .pay-details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .pay-details a {
+        color: #6200ea;
+        text-decoration: underline;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .payment-methods {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .payment-method {
+          width: 80%;
+        }
+
+        .container {
+          width: 95%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Checkout</h1>
+
+      <!-- Cart Section -->
+      <div class="cart-section">
+        <h2 class="section-title">Your Cart</h2>
+        <div id="cart-items">
+          <p>Your cart is empty</p>
+        </div>
+        <div id="cart-total" style="display: none">
+          <hr />
+          <p>Total: ₹<span id="total-price">0</span></p>
+          <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+      </div>
+
+      <!-- Payment Summary -->
+      <div class="payment-summary">
+        <h2 class="section-title">Payment Summary</h2>
+        <div class="summary-item">
+          <span>Item Total</span>
+          <span id="summary-item-total">₹0</span>
+        </div>
+        <div class="summary-item">
+          <span>Discount</span>
+          <span id="summary-discount" class="discount">-₹0</span>
+        </div>
+        <div class="summary-item">
+          <span>Taxes</span>
+          <span id="summary-taxes">₹0</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="summary-total-amount">₹0</span>
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="payment-methods">
+        <div class="payment-method">
+          <img src="upi.png" alt="UPI" />
+          <span>UPI Payment</span>
+        </div>
+        <div class="payment-method">
+          <img src="credit.png" alt="Visa" />
+          <span>Credit Card</span>
+        </div>
+        <div class="payment-method">
+          <img src="cod.webp" alt="COD" />
+          <span>Cash on Delivery</span>
+        </div>
+      </div>
+
+      <!-- Amount to Pay -->
+      <div class="amount-to-pay">
+        <h3>Amount to Pay</h3>
+        <div class="pay-details">
+          <span id="pay-amount">₹0</span>
+          <a href="#">View Breakup</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const totalPrice = localStorage.getItem("totalPrice") || 0;
+
+        const cartContainer = document.getElementById("cart-items");
+        const cartTotalContainer = document.getElementById("cart-total");
+        const totalPriceElement = document.getElementById("total-price");
+
+        if (cartItems.length > 0) {
+          cartContainer.innerHTML = cartItems
+            .map(
+              (item) =>
+                `<div class="cart-item"><span>${item.title}</span><span>₹${item.price}</span></div>`
+            )
+            .join("");
+          totalPriceElement.textContent = totalPrice;
+          cartTotalContainer.style.display = "block";
+        }
+      });
+    </script>
+  </body>
+</html>
